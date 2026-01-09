@@ -1,0 +1,7 @@
+echo "🔍 Running lint checks..."
+eslint .
+
+echo "🔎 Running type checks..."
+tsc --noEmit
+
+echo "✅ All checks passed!"
