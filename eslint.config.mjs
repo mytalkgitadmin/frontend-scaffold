@@ -137,9 +137,9 @@ export default tseslint.config(
     },
   },
 
-  // Storybook 파일은 Default Export 허용
+  // 설정 파일은 Default Export 허용
   {
-    files: ['**/*.stories.{ts,tsx}', '**/*.d.ts'],
+    files: ['**/*.d.ts', '.cz-config.js'],
     rules: {
       'import/no-default-export': 'off',
     },
@@ -157,8 +157,8 @@ export default tseslint.config(
       'scripts/**',
       'archive/**',
       '.commitlintrc.cjs',
-      '.cz-config.js',
-      '.prettierrc.js',
+      '.cz-config.cjs',
+      '.prettierrc.cjs',
       '**/*.d.ts', // 타입 선언 파일 제외
     ],
   }
