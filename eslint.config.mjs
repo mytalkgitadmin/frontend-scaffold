@@ -156,7 +156,7 @@ export default tseslint.config(
       '*.config.{js,ts,mjs,cjs}',
       'scripts/**',
       'archive/**',
-      '.commitlintrc.js',
+      '.commitlintrc.cjs',
       '.cz-config.js',
       '.prettierrc.js',
       '**/*.d.ts', // 타입 선언 파일 제외
