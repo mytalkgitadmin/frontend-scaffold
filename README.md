@@ -5,16 +5,19 @@ React + TypeScript 프로젝트를 위한 프론트엔드 스캐폴드 템플릿
 ## 📋 포함된 도구
 
 ### 코드 품질
+
 - **TypeScript 5.9.3** - 타입 안정성
 - **ESLint 9.39.2** - 코드 린팅 (Flat Config)
 - **Prettier 3.4.2** - 코드 포매팅
 
 ### Git 워크플로우
+
 - **Husky 9.1.7** - Git hooks 관리
 - **Commitizen + cz-customizable** - 인터랙티브 커밋 메시지 작성
 - **Commitlint** - 커밋 메시지 규칙 검증
 
 ### ESLint 플러그인
+
 - `eslint-plugin-react` - React 린팅
 - `eslint-plugin-react-hooks` - React Hooks 규칙
 - `eslint-plugin-import` - import/export 구문 검증
@@ -93,14 +96,17 @@ npm run jira:create   # Jira 이슈 생성
 Husky를 통해 다음 Git hooks가 자동으로 실행됩니다:
 
 ### Pre-commit
+
 - `npm run lint` - 코드 린팅
 - `npm run type-check` - 타입 체크
 
 ### Commit-msg
+
 - Commitlint - 커밋 메시지 규칙 검증
 - Jira 티켓 번호 검증 (설정된 경우)
 
 ### Prepare-commit-msg
+
 - 커밋 메시지 템플릿 자동 적용
 
 ## 📝 커밋 메시지 규칙
@@ -133,19 +139,21 @@ git commit -m "fix: 로그인 버튼 클릭 이벤트 수정"
 이 템플릿은 다음 프로젝트 타입과 호환됩니다:
 
 ### ✅ 완벽 호환
+
 - **Vite + React + TypeScript**
 - **Create React App (CRA)**
-
 
 ### 설정 예시
 
 #### Vite 프로젝트
+
 ```bash
 npm install vite @vitejs/plugin-react react react-dom
 npm install -D @types/react @types/react-dom
 ```
 
 #### CRA 프로젝트
+
 ```bash
 npm install react-scripts react react-dom
 npm install -D @types/react @types/react-dom
@@ -207,10 +215,12 @@ npm install -D @types/react @types/react-dom
 ## 🌿 브랜치 전략
 
 ### main 브랜치 (현재)
+
 - React + TypeScript 범용 템플릿
 - Vite, CRA 등 다양한 React 프로젝트 지원
 
 ### 향후 브랜치
+
 - `nextjs` - Next.js 전용 설정 (예정)
 
 ## 📄 라이선스
@@ -224,3 +234,5 @@ npm install -D @types/react @types/react-dom
 ---
 
 **Happy Coding! 🚀**
+
+테스트

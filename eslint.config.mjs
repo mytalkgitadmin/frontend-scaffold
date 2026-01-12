@@ -137,9 +137,9 @@ export default tseslint.config(
     },
   },
 
-  // 설정 파일은 Default Export 허용
+  // 타입 선언 파일은 Default Export 허용
   {
-    files: ['**/*.d.ts', '.cz-config.js'],
+    files: ['**/*.d.ts'],
     rules: {
       'import/no-default-export': 'off',
     },
