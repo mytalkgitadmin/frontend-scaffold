@@ -152,7 +152,7 @@ export default tseslint.config(
       'dist/**',
       'build/**',
       '*.config.{js,ts,mjs,cjs}',
-      'scripts/**',
+      'scripts/**/*.{js,cjs}',
       'archive/**',
       '.commitlintrc.cjs',
       '.cz-config.cjs',
