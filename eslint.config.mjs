@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint';
 import prettierPlugin from 'eslint-plugin-prettier';
 import prettierConfig from 'eslint-config-prettier';
 /**
- * ESLint 설정 (디자인 시스템용 Flat Config)
+ * ESLint 설정
  *
  * 주요 기능:
  * - Prettier와 충돌하지 않도록 포매팅 규칙 제외
@@ -151,8 +151,6 @@ export default tseslint.config(
       'node_modules/**',
       'dist/**',
       'build/**',
-      'storybook-static/**',
-      '.storybook/**',
       '*.config.{js,ts,mjs,cjs}',
       'scripts/**',
       'archive/**',
