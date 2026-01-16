@@ -1,30 +1,42 @@
 {
   "name": "frontend-scaffold",
   "version": "1.0.0",
-  "description": "Frontend project scaffold with TypeScript, ESLint, Prettier, and Husky",
+  "description": "Next.js project scaffold with TypeScript, ESLint, Prettier, and Husky",
   "private": true,
   "type": "module",
   "engines": {
-    "node": "23.11.0",
+    "node": ">=18.18.0",
     "npm": ">=10.0.0"
   },
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "prepare": "husky",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "next lint",
+    "lint:fix": "next lint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "type-check": "tsc --noEmit",
     "commit": "node scripts/commit.cjs",
     "jira:create": "node scripts/jira/create-jira-only.js"
   },
+  "dependencies": {
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "devDependencies": {
     "@commitlint/cli": "^19.6.1",
     "@commitlint/config-conventional": "^19.6.0",
     "@eslint/js": "^9.39.2",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.2",
     "commitizen": "^4.3.1",
     "cz-customizable": "^7.5.1",
     "eslint": "^9.39.2",
+    "eslint-config-next": "^15.1.6",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-prettier": "^5.2.1",

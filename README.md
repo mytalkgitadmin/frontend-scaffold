@@ -1,13 +1,18 @@
-# Frontend Scaffold
+# Frontend Scaffold (Next.js)
 
-React + TypeScript 프로젝트를 위한 프론트엔드 스캐폴드 템플릿입니다.
+Next.js + TypeScript 프로젝트를 위한 프론트엔드 스캐폴드 템플릿입니다.
 
 ## 📋 포함된 도구
 
+### 프레임워크 & 라이브러리
+
+- **Next.js 15.1.6** - React 프레임워크 (App Router)
+- **React 19.0.0** - UI 라이브러리
+- **TypeScript 5.9.3** - 타입 안정성
+
 ### 코드 품질
 
-- **TypeScript 5.9.3** - 타입 안정성
-- **ESLint 9.39.2** - 코드 린팅 (Flat Config)
+- **ESLint 9.39.2** - 코드 린팅 (Flat Config + Next.js Config)
 - **Prettier 3.4.2** - 코드 포매팅
 
 ### Git 워크플로우
@@ -18,6 +23,7 @@ React + TypeScript 프로젝트를 위한 프론트엔드 스캐폴드 템플릿
 
 ### ESLint 플러그인
 
+- `eslint-config-next` - Next.js 최적화 규칙
 - `eslint-plugin-react` - React 린팅
 - `eslint-plugin-react-hooks` - React Hooks 규칙
 - `eslint-plugin-import` - import/export 구문 검증
@@ -44,21 +50,25 @@ git init
 npm install
 ```
 
-### 3. 프로젝트 구조 생성
+### 3. 환경 변수 설정
 
 ```bash
-# src 디렉토리 생성
-mkdir -p src
-
-# 첫 번째 컴포넌트 생성 예시
-cat > src/App.tsx << 'EOF'
-export const App = () => {
-  return <div>Hello, World!</div>;
-};
+# .env.local 파일 생성
+cat > .env.local << 'EOF'
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+API_SECRET_KEY=your-secret-key
 EOF
 ```
 
-### 4. package.json 수정
+### 4. 개발 서버 실행
+
+```bash
+npm run dev
+```
+
+브라우저에서 [http://localhost:3000](http://localhost:3000)을 열어 결과를 확인하세요.
+
+### 5. package.json 수정
 
 프로젝트에 맞게 `package.json`의 다음 필드를 수정하세요:
 
@@ -73,8 +83,15 @@ EOF
 ## 📜 사용 가능한 스크립트
 
 ```bash
+# 개발 서버
+npm run dev           # 개발 서버 실행 (http://localhost:3000)
+
+# 빌드
+npm run build         # 프로덕션 빌드
+npm run start         # 프로덕션 서버 실행
+
 # 코드 린팅
-npm run lint          # ESLint 실행
+npm run lint          # Next.js ESLint 실행
 npm run lint:fix      # ESLint 자동 수정
 
 # 코드 포매팅
@@ -134,29 +151,50 @@ git commit -m "feat: 사용자 로그인 기능 추가"
 git commit -m "fix: 로그인 버튼 클릭 이벤트 수정"
 ```
 
-## 🎯 호환 가능한 프로젝트
+## 📁 프로젝트 구조
 
-이 템플릿은 다음 프로젝트 타입과 호환됩니다:
-
-### ✅ 완벽 호환
-
-- **Vite + React + TypeScript**
-- **Create React App (CRA)**
-
-### 설정 예시
-
-#### Vite 프로젝트
-
-```bash
-npm install vite @vitejs/plugin-react react react-dom
-npm install -D @types/react @types/react-dom
+```
+frontend-scaffold/
+├── public/              # 정적 파일 (이미지, 폰트 등)
+├── src/
+│   ├── app/            # Next.js App Router
+│   │   ├── layout.tsx  # 루트 레이아웃
+│   │   ├── page.tsx    # 홈 페이지
+│   │   └── globals.css # 전역 스타일
+│   ├── components/     # 재사용 가능한 컴포넌트
+│   ├── lib/           # 유틸리티 함수, API 클라이언트
+│   ├── types/         # TypeScript 타입 정의
+│   └── styles/        # 추가 스타일 파일
+├── .husky/            # Git hooks
+├── scripts/           # 빌드/배포 스크립트
+├── next.config.ts     # Next.js 설정
+├── tsconfig.json      # TypeScript 설정
+├── eslint.config.mjs  # ESLint 설정
+└── package.json       # 프로젝트 메타데이터
 ```
 
-#### CRA 프로젝트
+## 🎯 Next.js App Router
+
+이 템플릿은 Next.js 15의 App Router를 사용합니다.
+
+### 주요 특징
+
+- **파일 기반 라우팅**: `src/app` 디렉토리 구조가 URL 경로가 됩니다.
+- **서버 컴포넌트**: 기본적으로 모든 컴포넌트는 서버 컴포넌트입니다.
+- **레이아웃**: `layout.tsx`로 중첩 레이아웃을 구성할 수 있습니다.
+
+### 페이지 생성 예시
 
 ```bash
-npm install react-scripts react react-dom
-npm install -D @types/react @types/react-dom
+# /about 페이지 생성
+mkdir -p src/app/about
+cat > src/app/about/page.tsx << 'EOF'
+const AboutPage = () => {
+  return <div>About Page</div>;
+};
+
+export default AboutPage;
+EOF
 ```
 
 ## ⚙️ TypeScript 설정
@@ -164,10 +202,20 @@ npm install -D @types/react @types/react-dom
 ### 주요 설정
 
 - **Target**: ES2020
-- **JSX**: react-jsx (React 17+ 자동 JSX 변환)
+- **JSX**: preserve (Next.js가 자동으로 처리)
 - **Module**: ESNext
 - **Strict Mode**: 활성화
-- **allowJs**: true (JS/TS 혼용 가능)
+- **Path Mapping**: `@/*`로 절대 경로 import 가능
+
+### 절대 경로 Import 예시
+
+```typescript
+// 상대 경로 대신
+import { Button } from '../../../components/Button';
+
+// 절대 경로 사용
+import { Button } from '@/components/Button';
+```
 
 ### 엄격한 타입 체크 옵션
 
@@ -179,16 +227,29 @@ npm install -D @types/react @types/react-dom
 
 ## 🔍 ESLint 설정
 
-### Flat Config (ESLint 9.x)
+### Flat Config (ESLint 9.x) + Next.js
 
-이 프로젝트는 ESLint 9.x의 새로운 Flat Config 형식을 사용합니다.
+이 프로젝트는 ESLint 9.x의 Flat Config와 Next.js 최적화 규칙을 사용합니다.
 
 ### 주요 규칙
 
-- React 17+ JSX 변환 지원
-- React Hooks 규칙 적용
-- Import 구문 자동 정렬
-- Prettier와 통합
+- **Next.js 최적화**: `eslint-config-next` 통합
+- **Import 자동 정렬**: React → Next.js → 외부 라이브러리 → 내부 모듈
+- **Named Export 우선**: 일반 컴포넌트는 Named Export 사용
+- **Default Export 허용**: App Router 파일(`page.tsx`, `layout.tsx` 등)은 Default Export 사용
+- **화살표 함수**: 함수 컴포넌트는 화살표 함수로 작성
+- **Prettier 통합**: 코드 스타일 자동 수정
+
+### Import 정렬 예시
+
+```typescript
+// ✅ 올바른 순서
+import { useState } from 'react';
+import Image from 'next/image';
+import { Button } from '@/components/Button';
+import { formatDate } from '@/lib/utils';
+import './styles.css';
+```
 
 ## 🎨 Prettier 설정
 
@@ -212,16 +273,54 @@ npm install -D @types/react @types/react-dom
 
 자세한 내용은 `scripts/jira/README.md`를 참고하세요.
 
-## 🌿 브랜치 전략
+## 🌐 환경 변수
 
-### main 브랜치 (현재)
+Next.js는 `.env.local` 파일에서 환경 변수를 로드합니다.
 
-- React + TypeScript 범용 템플릿
-- Vite, CRA 등 다양한 React 프로젝트 지원
+### 환경 변수 타입
 
-### 향후 브랜치
+1. **공개 변수** (클라이언트에서 접근 가능)
+   - `NEXT_PUBLIC_` 접두사 필요
+   - 브라우저에 노출됨
+   - 예: `NEXT_PUBLIC_API_URL`
 
-- `nextjs` - Next.js 전용 설정 (예정)
+2. **비공개 변수** (서버에서만 접근 가능)
+   - 접두사 없음
+   - 서버 컴포넌트와 API Route에서만 사용 가능
+   - 예: `DATABASE_URL`, `API_SECRET_KEY`
+
+### 사용 예시
+
+```typescript
+// 클라이언트 컴포넌트
+'use client';
+
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+// 서버 컴포넌트 또는 API Route
+const dbUrl = process.env.DATABASE_URL;
+```
+
+## 🚀 배포
+
+### Vercel (권장)
+
+```bash
+# Vercel CLI 설치
+npm i -g vercel
+
+# 배포
+vercel
+```
+
+### Docker
+
+```bash
+# next.config.ts에서 output: 'standalone' 설정 후
+npm run build
+docker build -t my-app .
+docker run -p 3000:3000 my-app
+```
 
 ## 📄 라이선스
 

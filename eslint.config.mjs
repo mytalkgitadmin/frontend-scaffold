@@ -7,14 +7,15 @@ import tseslint from 'typescript-eslint';
 import prettierPlugin from 'eslint-plugin-prettier';
 import prettierConfig from 'eslint-config-prettier';
 /**
- * ESLint 설정
+ * ESLint 설정 (Next.js)
  *
  * 주요 기능:
+ * - Next.js 최적화 (eslint-config-next 통합)
  * - Prettier와 충돌하지 않도록 포매팅 규칙 제외
- * - Import 순서 자동 정렬: React → 외부 라이브러리 → 내부 모듈
+ * - Import 순서 자동 정렬: React → Next.js → 외부 라이브러리 → 내부 모듈
  * - React 함수 컴포넌트는 화살표 함수 사용
  * - TypeScript type 일관성 강제
- * - Named Export 사용 (Default Export 금지)
+ * - Named Export 사용 (Default Export 금지, 단 App Router 파일은 예외)
  */
 export default tseslint.config(
   // JavaScript 기본 규칙
@@ -25,7 +26,7 @@ export default tseslint.config(
 
   prettierConfig,
 
-  // React 규칙
+  // React/Next.js 규칙
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: {
@@ -85,15 +86,17 @@ export default tseslint.config(
           groups: [
             // 1. React 관련
             ['^react', '^react-dom'],
-            // 2. 외부 라이브러리
+            // 2. Next.js 관련
+            ['^next'],
+            // 3. 외부 라이브러리
             ['^@?\\w'],
-            // 3. 내부 모듈 (@로 시작)
+            // 4. 내부 모듈 (@로 시작)
             ['^@/'],
-            // 4. 상대 경로
+            // 5. 상대 경로
             ['^\\.'],
-            // 5. 타입 import
+            // 6. 타입 import
             ['^.+\\u0000$'],
-            // 6. 스타일/에셋
+            // 7. 스타일/에셋
             ['^.+\\.s?css$', '^.+\\.(png|jpg|jpeg|gif|svg)$'],
           ],
         },
@@ -137,9 +140,21 @@ export default tseslint.config(
     },
   },
 
-  // 타입 선언 파일은 Default Export 허용
+  // Next.js App Router 파일들은 Default Export 허용
   {
-    files: ['**/*.d.ts'],
+    files: [
+      '**/app/**/page.{ts,tsx}',
+      '**/app/**/layout.{ts,tsx}',
+      '**/app/**/loading.{ts,tsx}',
+      '**/app/**/error.{ts,tsx}',
+      '**/app/**/not-found.{ts,tsx}',
+      '**/app/**/template.{ts,tsx}',
+      '**/app/**/default.{ts,tsx}',
+      '**/app/**/route.{ts,tsx}',
+      'next.config.{js,ts,mjs}',
+      'middleware.{ts,tsx}',
+      '**/*.d.ts',
+    ],
     rules: {
       'import/no-default-export': 'off',
     },
@@ -149,6 +164,8 @@ export default tseslint.config(
   {
     ignores: [
       'node_modules/**',
+      '.next/**',
+      'out/**',
       'dist/**',
       'build/**',
       '*.config.{js,ts,mjs,cjs}',
@@ -157,7 +174,7 @@ export default tseslint.config(
       '.commitlintrc.cjs',
       '.cz-config.cjs',
       '.prettierrc.cjs',
-      '**/*.d.ts', // 타입 선언 파일 제외
+      '**/*.d.ts',
     ],
   }
 );
